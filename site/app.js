@@ -72,7 +72,7 @@
     tx("and big plays almost never happen: ");
     b(pct(M.expl.f(s)) + " of snaps go for 20+ yards passing or 10+ rushing");
     tx(ex.r === 1 ? ", the lowest rate in the league. " : " (" + ord(ex.r) + "). ");
-    tx("The catch: it takes the ball away just " + s.to + " times, ");
+    tx(to.r > 16 ? "The catch: it takes the ball away just " + s.to + " times, " : "It has also taken the ball away " + s.to + " times, ");
     lede.appendChild(el("b", to.r > 16 ? "neg" : null, ord(to.r) + " of " + nT + " in takeaways per game"));
     tx(".");
     var tiles = [
@@ -327,7 +327,7 @@
     var mu = el("ul");
     ["Team defense uses offensive snaps against Seattle where pass == 1 or rush == 1 and epa is present (the standard nflfastR play filter). Sacks and scrambles count as pass plays; penalties with no play and special teams are excluded.",
      "EPA per play = mean of epa. Success rate = mean of success (a play with EPA > 0 for the offense). Yards per play = mean of yards_gained.",
-     "Sack rate and sack + QB-hit rate are per dropback (qb_dropback == 1). Takeaways = interception or fumble_lost on those snaps. Explosive play = a pass play of 20+ yards or a run of 10+ yards. 3rd-down conversion = first_down on 3rd-down snaps.",
+     "Sack rate and sack + QB-hit rate are per dropback (qb_dropback == 1). Takeaways = interceptions plus fumbles recovered from the other team on any play (muffed punts included), credited to the team that gained the ball, as ESPN counts them. Explosive play = a pass play of 20+ yards or a run of 10+ yards. 3rd-down conversion = first_down on 3rd-down snaps.",
      "Points allowed = the opponent's final score from games.csv (includes any return or defensive scores by the opponent).",
      "NFL average = all other defenses pooled over the same weeks. Rank 1 = best of 32 (ties share a rank); weekly ranks are among the teams that played that week.",
      "Player cards sum weekly rows for Seattle DL, LB and DB players; PFR rows are matched to nflverse players by name (" + (D.meta.pfr_unmatched.length ? "unmatched: " + D.meta.pfr_unmatched.join(", ") : "all matched") + ")."

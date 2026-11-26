@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-26 14:29 UTC",
+ "checked": "2026-11-26 14:36 UTC",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/sea/schedule?season=2026&seasontype=2",
   "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/teams/26/statistics"
@@ -118,6 +118,12 @@
    "espn": 649.0,
    "ours": 606.0,
    "ok": false
+  },
+  {
+   "stat": "Takeaways (team)",
+   "espn": 13.0,
+   "ours": 13.0,
+   "ok": true
   }
  ]
 }

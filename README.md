@@ -40,7 +40,7 @@ Preview locally: `cd site && python3 -m http.server 8000`, then open http://loca
 - **Plays counted:** pbp rows with `season_type == "REG"`, `pass == 1 or rush == 1`, and a non-missing `epa` (the standard nflfastR filter), grouped by `defteam` and `week`. Sacks and scrambles count as pass plays.
 - **EPA per play** = mean(`epa`). **Success rate** = mean(`success`). **Yards per play** = mean(`yards_gained`).
 - **Sack rate** = `sack` / dropbacks (`qb_dropback == 1`); **sack + QB-hit rate** = (`sack` or `qb_hit`) / dropbacks.
-- **Takeaways** = `interception == 1` or `fumble_lost == 1` on those plays.
+- **Takeaways** = interceptions (`interception == 1`, credited to `defteam`) plus fumbles lost on any play, including muffed punts (`fumble_lost == 1`, credited to `fumble_recovery_1_team`), as ESPN counts them.
 - **Explosive play** = pass play with `yards_gained >= 20` or run with `yards_gained >= 10`.
 - **3rd-down conversion** = `first_down == 1` on `down == 3` plays.
 - **Points allowed** = opponent's final score in `games.csv` (games with a result only).
@@ -51,4 +51,4 @@ Preview locally: `cd site && python3 -m http.server 8000`, then open http://loca
 
 - The 2026 season is in progress. The build of 2026-11-26 covers Seattle weeks 1-10 (bye in week 11) and league games through week 12's first game. Rebuild to add later weeks.
 - No team pressure rate: play-by-play has no pressure flag, and PFR player pressures double-count shared pressures. Pressures are shown per player.
-- Cross-check against ESPN (2026-11-26): 10/10 final scores match; sacks (27), interceptions (8), tackles for loss (65) and forced fumbles (6) match. Tackles differ (ESPN 649 total includes special-teams and non-defensive players; this app counts DL/LB/DB only: 606) and passes defended differ by one (37 vs 38).
+- Cross-check against ESPN (2026-11-26): 10/10 final scores match; sacks (27), interceptions (8), tackles for loss (65), forced fumbles (6) and team takeaways (13: 8 INT + 5 fumble recoveries) match. Tackles differ (ESPN 649 total includes special-teams and non-defensive players; this app counts DL/LB/DB only: 606) and passes defended differ by one (37 vs 38).

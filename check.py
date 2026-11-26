@@ -61,7 +61,8 @@ def main():
              ("Forced fumbles", "fumblesForced", tot.get("ff", 0)),
              ("Passes defended", "passesDefended", tot.get("pd", 0)),
              ("Solo tackles", "soloTackles", tot.get("solo", 0)),
-             ("Total tackles", "totalTackles", tot.get("solo", 0) + tot.get("ast", 0))]
+             ("Total tackles", "totalTackles", tot.get("solo", 0) + tot.get("ast", 0)),
+             ("Takeaways (team)", "totalTakeaways", sum(r[d["fields"].index("to")] for r in d["league"] if r[0] == "SEA"))]
     stat_rows = [{"stat": a, "espn": espn.get(b), "ours": round(c, 1),
                   "ok": espn.get(b) is not None and abs(espn[b] - c) < 0.01} for a, b, c in pairs]
     out = {"checked": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),

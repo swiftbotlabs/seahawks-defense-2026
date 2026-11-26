@@ -135,6 +135,15 @@ def scan_pbp(key, season, games, keep_plays):
         if p["season_type"] != "REG" or p["game_id"] not in games:
             continue
         seen_games.add(p["game_id"])
+        # Takeaways (ESPN's definition: interceptions + fumbles recovered from the other team, on any play incl. muffed punts),
+        # credited to the team that gained the ball; counted before the scrimmage-play filter below.
+        tk = None
+        if p["interception"] == "1":
+            tk = p["defteam"]
+        elif p["fumble_lost"] == "1":
+            tk = p.get("fumble_recovery_1_team") or p["defteam"]
+        if tk:
+            agg.setdefault((tk, int(p["week"])), empty())["to"] += 1
         if p["pass"] != "1" and p["rush"] != "1":
             continue
         epa = num(p["epa"])
@@ -156,8 +165,6 @@ def scan_pbp(key, season, games, keep_plays):
                 a["sk"] += 1
             if p["sack"] == "1" or p["qb_hit"] == "1":
                 a["hit"] += 1
-        if p["interception"] == "1" or p["fumble_lost"] == "1":
-            a["to"] += 1
         dn = p["down"]
         if dn in ("1", "2", "3", "4"):
             a["n" + dn] += 1; a["e" + dn] += epa; a["s" + dn] += succ
