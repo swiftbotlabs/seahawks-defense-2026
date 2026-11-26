@@ -1,0 +1,6 @@
+raw/
+__pycache__/
+*.bak-*
+shots/
+STATUS.md
+claim.png

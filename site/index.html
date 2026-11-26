@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seahawks Defense 2026</title>
+<meta name="description" content="An open-source explorer for the Seattle Seahawks 2026 defense: week-by-week EPA, success rate, splits, league ranks and player stats from nflverse play-by-play data.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%232e7d18%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero wrap">
+  <p class="eyebrow">Seattle Seahawks 2026 defense &middot; data explorer</p>
+  <h1>How good is Seattle&rsquo;s defense, really?</h1>
+  <p class="lede" id="insight">Loading the data&hellip;</p>
+  <div class="tiles" id="tiles" aria-live="polite"></div>
+  <p class="coverage" id="coverage"></p>
+</header>
+
+<nav class="filters" aria-label="Filters">
+  <div class="wrap frow">
+    <label>From week <select id="wFrom"></select></label>
+    <label>to <select id="wTo"></select></label>
+    <label>Opponent <select id="opp"><option value="">All opponents</option></select></label>
+    <button type="button" id="reset" class="ghost">Reset</button>
+    <span class="fnote" id="fnote"></span>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="trend" class="card">
+    <div class="shead">
+      <h2>Week by week</h2>
+      <div class="tabs" role="tablist" id="metricTabs"></div>
+    </div>
+    <p class="sub" id="trendSub"></p>
+    <div class="chart" id="trendChart"></div>
+    <div class="legend" id="trendLegend"></div>
+    <details class="tableview"><summary>Show as table</summary><div id="trendTable"></div></details>
+  </section>
+
+  <section id="splits" class="card">
+    <div class="shead"><h2>Where it wins and where it leaks</h2></div>
+    <p class="sub">EPA allowed per play by situation, with Seattle&rsquo;s rank among all 32 defenses over the selected weeks. The strip shows where Seattle sits: left is best.</p>
+    <div id="splitTable"></div>
+    <h3>Pass rush, big plays and takeaways</h3>
+    <div class="tiles small" id="havoc"></div>
+  </section>
+
+  <section id="players" class="card">
+    <div class="shead">
+      <h2>Players</h2>
+      <div class="prow">
+        <label>Sort by <select id="pSort"></select></label>
+        <div class="chips" id="pGroup"></div>
+      </div>
+    </div>
+    <p class="sub">Box-score stats from nflverse weekly player stats; pressures, hurries, blitzes, targets and missed tackles from Pro Football Reference advanced stats (via nflverse). Filters apply.</p>
+    <div class="pgrid" id="pGrid"></div>
+  </section>
+
+  <section id="compare" class="card">
+    <div class="shead"><h2>2026 vs 2025</h2></div>
+    <p class="sub" id="cmpSub"></p>
+    <div id="cmpTable"></div>
+  </section>
+
+  <section id="plays" class="card">
+    <div class="shead"><h2>The plays that swung it</h2></div>
+    <p class="sub">Single plays with the largest expected-points swing (EPA) against and for the Seattle defense. Filters apply.</p>
+    <div class="two">
+      <div><h3>Best stops</h3><ol class="plist" id="pBest"></ol></div>
+      <div><h3>Most costly</h3><ol class="plist" id="pWorst"></ol></div>
+    </div>
+  </section>
+
+  <section id="sources" class="card">
+    <div class="shead"><h2>Sources and method</h2></div>
+    <div id="srcBody"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Data: <a href="https://github.com/nflverse/nflverse-data">nflverse</a> (CC-BY 4.0). Not affiliated with the NFL or the Seattle Seahawks. Open source: see the repository linked in the README. No tracking, no cookies.</p>
+</footer>
+<div class="tip" id="tip" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

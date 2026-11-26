@@ -1,0 +1,123 @@
+{
+ "checked": "2026-11-26 14:29 UTC",
+ "sources": [
+  "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/sea/schedule?season=2026&seasontype=2",
+  "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/teams/26/statistics"
+ ],
+ "scores": [
+  {
+   "w": 1,
+   "opp": "NE",
+   "espn_pa": 10,
+   "ours_pa": 10,
+   "ok": true
+  },
+  {
+   "w": 2,
+   "opp": "ARI",
+   "espn_pa": 7,
+   "ours_pa": 7,
+   "ok": true
+  },
+  {
+   "w": 3,
+   "opp": "WAS",
+   "espn_pa": 33,
+   "ours_pa": 33,
+   "ok": true
+  },
+  {
+   "w": 4,
+   "opp": "LAC",
+   "espn_pa": 23,
+   "ours_pa": 23,
+   "ok": true
+  },
+  {
+   "w": 5,
+   "opp": "SF",
+   "espn_pa": 32,
+   "ours_pa": 32,
+   "ok": true
+  },
+  {
+   "w": 6,
+   "opp": "DEN",
+   "espn_pa": 17,
+   "ours_pa": 17,
+   "ok": true
+  },
+  {
+   "w": 7,
+   "opp": "KC",
+   "espn_pa": 3,
+   "ours_pa": 3,
+   "ok": true
+  },
+  {
+   "w": 8,
+   "opp": "CHI",
+   "espn_pa": 34,
+   "ours_pa": 34,
+   "ok": true
+  },
+  {
+   "w": 9,
+   "opp": "ARI",
+   "espn_pa": 3,
+   "ours_pa": 3,
+   "ok": true
+  },
+  {
+   "w": 10,
+   "opp": "LV",
+   "espn_pa": 13,
+   "ours_pa": 13,
+   "ok": true
+  }
+ ],
+ "stats": [
+  {
+   "stat": "Sacks",
+   "espn": 27.0,
+   "ours": 27.0,
+   "ok": true
+  },
+  {
+   "stat": "Interceptions",
+   "espn": 8.0,
+   "ours": 8.0,
+   "ok": true
+  },
+  {
+   "stat": "Tackles for loss",
+   "espn": 65.0,
+   "ours": 65.0,
+   "ok": true
+  },
+  {
+   "stat": "Forced fumbles",
+   "espn": 6.0,
+   "ours": 6.0,
+   "ok": true
+  },
+  {
+   "stat": "Passes defended",
+   "espn": 37.0,
+   "ours": 38.0,
+   "ok": false
+  },
+  {
+   "stat": "Solo tackles",
+   "espn": 371.0,
+   "ours": 339.0,
+   "ok": false
+  },
+  {
+   "stat": "Total tackles",
+   "espn": 649.0,
+   "ours": 606.0,
+   "ok": false
+  }
+ ]
+}
